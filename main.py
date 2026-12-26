@@ -64,6 +64,7 @@ def atomic_copy(source: Path, destination: Path) -> None:
             shutil.copyfileobj(src_file, tmp_file)
             tmp_file.flush()
             os.fsync(tmp_file.fileno())
+        os.chmod(tmp_name, 0o644)  # mkstemp is 0600; grader reads as another user
         os.replace(tmp_name, destination)
     except BaseException:
         try:
